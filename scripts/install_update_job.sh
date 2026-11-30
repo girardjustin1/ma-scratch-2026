@@ -1,6 +1,7 @@
 #!/bin/sh
 # Install (or reinstall) the daily data job: renders the plist template into
-# ~/Library/LaunchAgents and loads it with launchctl. Runs scripts/update_data.py at 07:15.
+# ~/Library/LaunchAgents and loads it with launchctl. Runs scripts/update_data.py daily at
+# 07:15, and again on Mondays at 11:00 (local time).
 #   sh scripts/install_update_job.sh
 # Uninstall:
 #   launchctl bootout gui/$(id -u)/com.girardjustin.ma-scratch.update
@@ -24,4 +25,4 @@ plutil -lint "$DEST"
 
 launchctl bootout "gui/$(id -u)/$LABEL" 2>/dev/null || true
 launchctl bootstrap "gui/$(id -u)" "$DEST"
-echo "installed $LABEL -> $DEST (daily 07:15; logs in $REPO/data/logs/)"
+echo "installed $LABEL -> $DEST (daily 07:15, Mondays also 11:00; logs in $REPO/data/logs/)"
