@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Daily local data refresh for ma-scratch-2026. Rendered and loaded by
+<!-- Local data refresh for ma-scratch-2026 (daily 07:15, Mondays also 11:00). Rendered and loaded by
      scripts/install_update_job.sh, which fills in __REPO__, __UV__, __PATH__ and __HOME__. -->
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
@@ -34,13 +34,26 @@
 		<key>PYTHONUNBUFFERED</key>
 		<string>1</string>
 	</dict>
+	<!-- Daily at 07:15, plus Mondays at 11:00 (local time): a second look that picks up a Sunday
+	     list posted late and publishes the weekly report if 07:15 could not. The run is
+	     idempotent, so on a normal Monday it fetches and publishes nothing new. -->
 	<key>StartCalendarInterval</key>
-	<dict>
-		<key>Hour</key>
-		<integer>7</integer>
-		<key>Minute</key>
-		<integer>15</integer>
-	</dict>
+	<array>
+		<dict>
+			<key>Hour</key>
+			<integer>7</integer>
+			<key>Minute</key>
+			<integer>15</integer>
+		</dict>
+		<dict>
+			<key>Weekday</key>
+			<integer>1</integer>
+			<key>Hour</key>
+			<integer>11</integer>
+			<key>Minute</key>
+			<integer>0</integer>
+		</dict>
+	</array>
 	<key>RunAtLoad</key>
 	<false/>
 	<key>ProcessType</key>

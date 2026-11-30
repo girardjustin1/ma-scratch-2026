@@ -57,8 +57,10 @@ It only contacts `www.masslottery.com`, waits at least 1.3 s between requests an
 with backoff. It never overwrites a raw file, and a lock file stops two runs from
 overlapping. Everything it writes is gitignored.
 
-- **Schedule:** daily at 07:15 local time, run by launchd
-  (`com.girardjustin.ma-scratch.update`). Install or reinstall with
+- **Schedule:** daily at 07:15 local time, plus Mondays at 11:00, run by launchd
+  (`com.girardjustin.ma-scratch.update`). The Monday 11:00 run is a second look: it picks
+  up a Sunday list the Lottery posted late and publishes that week's report if 07:15 could
+  not. On a normal Monday it finds nothing new. Install or reinstall with
   `sh scripts/install_update_job.sh`. The template is in `scripts/launchd/`.
 - **Logs:** `data/logs/update.out.log` and `update.err.log`. launchd creates these files
   itself, so never delete, rotate or recreate them from a shell. If you do, the job fails

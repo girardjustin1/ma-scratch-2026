@@ -1,4 +1,4 @@
-"""Daily local data refresh: one idempotent entry point (run by launchd at 07:15, or by hand).
+"""Local data refresh: one idempotent entry point (launchd: daily 07:15, Mondays also 11:00; or by hand).
 
   a. Winners: every missing listed day through yesterday (America/New_York), one request a day.
   b. Game catalog + prize tables: at most once per calendar day.
