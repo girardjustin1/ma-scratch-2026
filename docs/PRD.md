@@ -1,5 +1,11 @@
 # MA Scratch Ticket Claims & Income Dashboard — Plan and PRD
 
+> **New here?** This is the product plan the app was built from: the problem, the features, and the
+> [data honesty rules](#data-honesty-rules-product-requirements) every screen follows. For the
+> designed version, read [The problem](https://girardjustin1.github.io/ma-scratch-2026/storybook/?path=/docs/case-study-the-problem--docs) and
+> [Honesty rules](https://girardjustin1.github.io/ma-scratch-2026/storybook/?path=/docs/case-study-honesty-rules--docs) in the case study, or
+> [try the app](https://girardjustin1.github.io/ma-scratch-2026/) on sample data. Built from [pull request #1](https://github.com/girardjustin1/ma-scratch-2026/pull/1) on.
+
 As of 2026-11-09. Copied verbatim in substance from the planning chat; the build chat owns changes.
 
 ## Summary

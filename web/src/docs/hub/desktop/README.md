@@ -1,6 +1,13 @@
 # Laptop pictures
 
 MacBook Pro renders of the app, used on the Start here, Case study and Architecture pages.
+See them in place on [The app, tab by tab](https://girardjustin1.github.io/ma-scratch-2026/storybook/?path=/docs/start-here-the-app-tab-by-tab--docs), or open
+the [live demo](https://girardjustin1.github.io/ma-scratch-2026/) they were captured from.
+
+| | | |
+|---|---|---|
+| ![Map](map.webp) | ![Map, side by side](map-side-by-side.webp) | ![Open games](games.webp) |
+| ![Statistics](statistics.webp) | ![Reports](reports.webp) | ![Settings](settings.webp) |
 
 Every picture is the public demo, so every claim, store, game and report in it is made-up
 sample data. Never capture the local app: it shows real Lottery data and the owner's places.

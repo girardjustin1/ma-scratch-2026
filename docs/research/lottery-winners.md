@@ -1,5 +1,10 @@
 # Research: Mass Lottery winners list ("listed claims, $600+")
 
+> **New here?** Research on the Lottery's public winners list: what it holds, what its dates mean, and what its
+> terms allow. That last point is why real data stays on the owner's computer and the public
+> demo uses sample data. See [Privacy & the public demo](https://girardjustin1.github.io/ma-scratch-2026/storybook/?path=/docs/architecture-privacy-the-public-demo--docs)
+> and [Honesty rules](https://girardjustin1.github.io/ma-scratch-2026/storybook/?path=/docs/case-study-honesty-rules--docs).
+
 As of 2026-11-09. Research only, with no application code. Raw responses are in
 `data/raw/lottery_winners/` and the normalized sample is `data/samples/claims_sample.csv`.
 Both are gitignored.

@@ -1,5 +1,10 @@
 # Research: Mass Lottery scratch game catalog and licensed retailers
 
+> **New here?** Research on the Lottery's game catalog and its store list: where the "prizes left" figures and
+> the store locations on the map come from. See them in the
+> [Open games and Statewide EV tabs](https://girardjustin1.github.io/ma-scratch-2026/storybook/?path=/docs/start-here-the-app-tab-by-tab--docs) and the data flow in
+> [System overview](https://girardjustin1.github.io/ma-scratch-2026/storybook/?path=/docs/architecture-system-overview--docs).
+
 Date: 2026-11-09 (US Eastern), fetched 2026-11-10 01:13–01:20 UTC.
 Scope: sources only. No application code. Raw responses are under `data/raw/lottery_games/`
 and `data/raw/lottery_retailers/` (gitignored). Normalized samples are in `data/samples/`.
