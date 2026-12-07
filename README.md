@@ -61,6 +61,36 @@ the app was made, written for people who don't read code.
 | [The app, tab by tab](https://girardjustin1.github.io/ma-scratch-2026/storybook/?path=/docs/start-here-the-app-tab-by-tab--docs) | [Design decisions](https://girardjustin1.github.io/ma-scratch-2026/storybook/?path=/docs/case-study-design-decisions--docs) | [Quality & release](https://girardjustin1.github.io/ma-scratch-2026/storybook/?path=/docs/architecture-quality-release--docs) |
 | [Live demo](https://girardjustin1.github.io/ma-scratch-2026/storybook/?path=/docs/start-here-live-demo--docs) | [The forecast we did not ship](https://girardjustin1.github.io/ma-scratch-2026/storybook/?path=/docs/case-study-the-forecast-we-did-not-ship--docs) | [Foundations](https://girardjustin1.github.io/ma-scratch-2026/storybook/?path=/docs/foundations-overview--docs) · [Components](https://girardjustin1.github.io/ma-scratch-2026/storybook/?path=/docs/components-overview--docs) |
 
+## Behind the scenes on GitHub
+
+Every change went through a pull request with a written description, so the build is easy to
+follow from start to finish. These are the ones worth opening first:
+
+| Pull request | Why it is interesting |
+|---|---|
+| [#1 Design prototype, Storybook, and data-source research](https://github.com/girardjustin1/ma-scratch-2026/pull/1) | Day one: research and a clickable prototype came before any real data was wired in. |
+| [#2 Untitled UI redesign: monochrome interface](https://github.com/girardjustin1/ma-scratch-2026/pull/2) | The decision to keep the interface gray, so the map's color always means data. |
+| [#6 Game pace, and the H3 hex study](https://github.com/girardjustin1/ma-scratch-2026/pull/6) | The forecast that was built, tested and kept out of the app. |
+| [#9 Public demo on GitHub Pages](https://github.com/girardjustin1/ma-scratch-2026/pull/9) | How the same code runs publicly on sample data, with a guard against leaks. |
+| [#12 Map page: filter row with chips, one docked map panel](https://github.com/girardjustin1/ma-scratch-2026/pull/12) | A focused UX pass on the main screen. |
+| [#14 Storybook hub](https://github.com/girardjustin1/ma-scratch-2026/pull/14) | Turning a component library into a case study for non-engineers. |
+
+[All merged pull requests](https://github.com/girardjustin1/ma-scratch-2026/pulls?q=is%3Apr+is%3Amerged) · [Commit history](https://github.com/girardjustin1/ma-scratch-2026/commits/main)
+
+**Files worth opening, no coding needed:**
+
+- [The product plan and its honesty rules](docs/PRD.md#data-honesty-rules-product-requirements):
+  what the data can and cannot say, written before the first screen.
+- [The forecast study](docs/hex-study.md): the question, how it was tested, and why it did not ship.
+  The short version is on [The forecast we did not ship](https://girardjustin1.github.io/ma-scratch-2026/storybook/?path=/docs/case-study-the-forecast-we-did-not-ship--docs).
+- [The data audit](docs/milestone-0-audit.md) and [source research](docs/research/): how each
+  public source was checked before it was trusted.
+- [Every color the app uses](web/src/theme/tokens.ts) and [every label it shows](web/src/lib/copy.ts),
+  each kept in one file. See them drawn in [Foundations](https://girardjustin1.github.io/ma-scratch-2026/storybook/?path=/docs/foundations-overview--docs).
+- [The privacy guard](web/scripts/check-pages.mjs) that blocks a public build holding real data,
+  and [the deploy workflow](.github/workflows/pages.yml) that runs it on every merge.
+- [Working agreements for the AI partner](CLAUDE.md): the rules Claude Code follows in this repo.
+
 **Built with:** React, TypeScript, MapLibre, Untitled UI and Tailwind, Storybook, and a Python
 and DuckDB data job.
 

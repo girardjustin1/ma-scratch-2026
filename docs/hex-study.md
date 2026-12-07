@@ -1,5 +1,11 @@
 # Hex study: a spatiotemporal "where next" model, tested as a backtest
 
+> **New here?** This is the test behind a decision *not* to ship a feature: could anything predict where
+> prizes are claimed next week? It could not beat "where they were claimed already", so the map
+> got a descriptive Hexagons view instead. The short version, with pictures, is
+> [The forecast we did not ship](https://girardjustin1.github.io/ma-scratch-2026/storybook/?path=/docs/case-study-the-forecast-we-did-not-ship--docs).
+> Shipped in [pull request #6](https://github.com/girardjustin1/ma-scratch-2026/pull/6) and [#7](https://github.com/girardjustin1/ma-scratch-2026/pull/7).
+
 Status: prototype study (PRD milestone 5, "Exploratory ML"). Script: `scripts/hex_study.py`.
 Real-data results stay in `data/processed/hex_study/` (gitignored). This note gives
 synthetic numbers only.

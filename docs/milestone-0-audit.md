@@ -1,5 +1,10 @@
 # Milestone 0 — Data audit
 
+> **New here?** Before any screen was built, every data source was checked against the plan. This audit records
+> what was missing and the decisions that followed. The process is told in
+> [Process](https://girardjustin1.github.io/ma-scratch-2026/storybook/?path=/docs/case-study-process--docs), and the data flow is drawn in
+> [System overview](https://girardjustin1.github.io/ma-scratch-2026/storybook/?path=/docs/architecture-system-overview--docs).
+
 As of 2026-11-09. Every number here comes from `scripts/audit_m0.py` or the research notes in
 `docs/research/`. Data files live in the gitignored `data/` folder.
 

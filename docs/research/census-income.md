@@ -1,5 +1,10 @@
 # Census tract income and boundaries for Massachusetts
 
+> **New here?** Research on the public Census data behind the map's neighborhood income colors: which release
+> to use, how gaps are handled, and the caveats the app shows. See the income colors in
+> [Foundations](https://girardjustin1.github.io/ma-scratch-2026/storybook/?path=/docs/foundations-overview--docs) and the data flow in
+> [System overview](https://girardjustin1.github.io/ma-scratch-2026/storybook/?path=/docs/architecture-system-overview--docs).
+
 Research note, 2026-11-09 (downloads ran 2026-11-10 01:16 UTC). Covers PRD data sources
 "Tract polygons" and "Median household income". All sources are census.gov / www2.census.gov.
 Nothing under `data/` is committed.
