@@ -1,0 +1,40 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { Page, PageHeader, SectionTitle, DefList, Prose, NextUp, Cta, sb } from './ui';
+import { REPO } from './facts';
+
+<Meta title="Start here/How to read this" />
+
+<Page>
+  <PageHeader
+    eyebrow="Start here · How to read this"
+    title="What is real here, and what is not."
+    lead="The repository and this site are public. The Lottery data is not, so every screen runs on made-up sample data."
+  />
+
+  <DefList
+    items={[
+      { term: 'Claims, stores, games, reports', meta: 'sample', detail: 'Made up. Names like "Sample Variety 12" and "Maple Millions" are invented. They show what the app does, not what the Lottery listed.' },
+      { term: 'Tract shapes and income', meta: 'real', detail: 'US Census Bureau data, which is public domain: tract boundaries and median household income with its margin of error.' },
+      { term: 'The screens', meta: 'real', detail: 'The app’s own components and pages. Each picture is a story in this library, or the public demo, which is the same code.' },
+      { term: 'Numbers on these pages', meta: 'repository', detail: <>Counted from git and GitHub on {REPO.readOn}: pull requests, commits, components. Never from Lottery data, not even totals.</> },
+    ]}
+  />
+
+  <SectionTitle eyebrow="Where to look">The sections</SectionTitle>
+  <DefList
+    items={[
+      { term: 'Start here', detail: 'What the app is, in one page or in one minute, the live demo, and every tab on a laptop.', href: sb('start-here-live-demo--docs'), linkText: 'Live demo' },
+      { term: 'Case study', detail: 'The problem, the rules, the decisions with their dates, the forecast that was tested and dropped, and how the work moved.', href: sb('case-study-the-problem--docs'), linkText: 'Start it' },
+      { term: 'Architecture', detail: 'How data gets from the Lottery’s public lists to the map, what stays on the computer, and the checks before a release.', href: sb('architecture-system-overview--docs'), linkText: 'System overview' },
+      { term: 'Foundations', detail: 'The monochrome rule, the map palette, type, controls and the words the app may use.', href: sb('foundations-overview--docs'), linkText: 'Foundations' },
+      { term: 'Components', meta: 'closed', detail: 'The parts, grouped by the job they do: filters, map panel, details, games, analysis, data honesty.', href: sb('components-overview--docs'), linkText: 'Components' },
+      { term: 'Screens, Report designs, Prototype', meta: 'closed', detail: 'Every tab in its states, the five report layouts, and the whole app on sample data.' },
+    ]}
+  />
+
+  <Prose>
+    <p>Prefer to click around? The <Cta href="https://girardjustin1.github.io/ma-scratch-2026/">public demo</Cta> is the whole app on the same sample data.</p>
+  </Prose>
+
+  <NextUp href={sb('start-here-the-app-tab-by-tab--docs')} title="The app, tab by tab" body="Every tab on a laptop." />
+</Page>

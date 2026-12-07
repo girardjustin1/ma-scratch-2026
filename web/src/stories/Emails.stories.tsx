@@ -8,7 +8,7 @@ import { EmailPreview } from '../components/EmailPreview';
 
 // Insights emails, built with React Email for sending through Resend. All data here is
 // synthetic (emails/fixtures.ts). Use the buttons above each preview for phone and plain text.
-const meta: Meta = { title: 'Emails', parameters: { layout: 'padded' } };
+const meta: Meta = { title: 'Screens/Report designs', parameters: { layout: 'padded' } };
 export default meta;
 type Story = StoryObj;
 

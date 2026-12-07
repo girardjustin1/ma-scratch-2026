@@ -11,7 +11,11 @@ import { useMode } from '../theme/mode';
 import { CAVEATS, LABELS } from '../lib/copy';
 import { Card, SampleTag } from '../components/Basics';
 
-const meta: Meta = { title: 'Foundations/Tokens' };
+const meta: Meta = {
+  title: 'Foundations/Tokens',
+  tags: ['autodocs'],
+  parameters: { docs: { description: { component: 'Every token the app draws with: neutrals and semantic colors, the map-only palette, type, controls and the wording file. Toggle light and dark in the toolbar.' } } },
+};
 export default meta;
 
 function Swatch({ fill, label, value, pattern }: { fill: string; label: string; value?: string; pattern?: string }) {

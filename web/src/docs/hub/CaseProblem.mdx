@@ -1,0 +1,38 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import side from './desktop/map-side-by-side.webp';
+import { Page, PageHeader, Lead, SectionTitle, DefList, LaptopRow, Prose, NextUp, sb } from './ui';
+import { PRODUCT } from './facts';
+
+<Meta title="Case study/The problem" />
+
+<Page>
+  <PageHeader
+    eyebrow="Case study · The problem"
+    title="The data is public. The pattern is not."
+    lead={`The Massachusetts Lottery publishes every scratch-ticket prize over ${PRODUCT.claimFloor} that someone claims. It is a list, one day at a time, and a list hides where things happen.`}
+  />
+
+  <Lead>
+    <p>The question was simple: where are prizes being claimed, how does that sit against the neighborhood, and which games are running out. The hard part was answering it <b>without saying more than the data knows</b>.</p>
+  </Lead>
+
+  <SectionTitle eyebrow="What the list leaves out">Four gaps between the list and a map</SectionTitle>
+  <DefList
+    items={[
+      { term: 'No addresses', detail: 'A listed claim names the store’s town, not where the store is. There was no statewide list of retailers, so the project built one by sweeping the Lottery’s own store locator, then placed each store on the map.' },
+      { term: 'No sale dates', detail: 'The date on the list behaves like a claim-processing date: it follows the Lottery’s office week, not when tickets were bought. There is no time of day at all.' },
+      { term: 'Only the big prizes', detail: `Only prizes over ${PRODUCT.claimFloor} are listed. Smaller wins never appear, so the map shows listed claims, never "all wins".` },
+      { term: 'No context', detail: 'A count of claims means little without the place around it: how many stores are licensed there, and what the neighborhood earns.' },
+    ]}
+  />
+
+  <SectionTitle eyebrow="The answer">A descriptive map, and nothing more</SectionTitle>
+  <Prose>
+    <p>The app puts listed claims on stores, stores on Census tracts, and tracts beside their median income. It can compare two measures side by side, play a date range over time, and summarize a week near a chosen place.</p>
+    <p>It will not say which store is "due", rank stores as winners, or forecast anything. That limit is a design decision, and the case study shows the test behind it.</p>
+  </Prose>
+
+  <LaptopRow shots={[{ src: side, alt: 'Side-by-side maps on sample data: income by tract and listed claims', label: 'Income beside listed claims', note: 'Sample data', href: sb('screens-map--map-side-by-side') }]} />
+
+  <NextUp href={sb('case-study-honesty-rules--docs')} title="Honesty rules" body="What the data cannot say, written down before the first screen." />
+</Page>

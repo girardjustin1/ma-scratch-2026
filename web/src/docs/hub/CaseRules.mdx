@@ -1,0 +1,58 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import stats from './desktop/statistics.webp';
+import ev from './desktop/ev.webp';
+import { Page, PageHeader, SectionTitle, DefList, DoDont, LaptopRow, Prose, NextUp, sb } from './ui';
+import { PRODUCT, HONESTY_RULES, GATES } from './facts';
+
+<Meta title="Case study/Honesty rules" />
+
+<Page>
+  <PageHeader
+    eyebrow="Case study · Honesty rules"
+    title="Rules before screens."
+    lead={`${HONESTY_RULES} rules about what the data can and cannot say were written into the product spec before any interface. Each one became a behavior in the UI.`}
+  />
+
+  <DefList
+    items={[
+      { term: 'Coverage is limited', meta: 'rule 1', detail: 'Every claims view shows the coverage boundary and the date window it covers.' },
+      { term: 'Missing is not zero', meta: 'rule 2', detail: 'Outside coverage, a tract is hatched "no data", left out of statistics, and exported empty, never as 0.' },
+      { term: 'Listed dates only', meta: 'rule 3', detail: 'The label is "Listed date". "Sale date", "win date" and any time of day never appear.' },
+      { term: 'No hours', meta: 'rule 4', detail: 'Day and weekday are the finest grain, because the list has nothing finer.' },
+      { term: 'Stores are not sales', meta: 'rule 5', detail: 'The rate is "claims per licensed retailer", and its tooltip says it is not a per-ticket rate.' },
+      { term: 'Tract income is not buyer income', meta: 'rule 6', detail: 'Income describes the place, not the people who bought or claimed. Every income chart says so, and every income figure carries its margin of error.' },
+      { term: 'Only prizes over the floor', meta: 'rule 7', detail: `The metric is "listed claims (over ${PRODUCT.claimFloor})". Small prizes are invisible and the label says so.` },
+    ]}
+  />
+
+  <SectionTitle eyebrow="In practice">What the app does, and what it never does</SectionTitle>
+  <DoDont
+    dos={[
+      'Describes where and when claims were listed',
+      `Shows a statistic only with ${GATES.statsTracts}+ covered tracts, with its n, a 95% interval and an adjusted p-value`,
+      'Says "associated with", and names the method under every result',
+      'Keeps statewide EV in its own tab, under a banner that it says nothing about any store',
+      'Flags every estimated payback above 100% with "check inputs" and a reason',
+    ]}
+    donts={[
+      'Predict, rank or call any store "due"',
+      'Put EV on the map, a tooltip, a store card or the place panel',
+      'Show a model result below its data gate',
+      'Turn a missing value into a zero',
+      'Use color anywhere in the interface except the map',
+    ]}
+  />
+
+  <Prose>
+    <p>The rules stayed when the interface got quieter. When the owner asked for less text on the map, the caveats moved behind info icons, one hover from what they qualify. None was deleted.</p>
+  </Prose>
+
+  <LaptopRow
+    shots={[
+      { src: stats, alt: 'Statistics with intervals, adjusted p-values and the method under each result', label: 'Statistics', note: 'Every result with n, interval and adjusted p', href: sb('screens-analysis-data--statistics') },
+      { src: ev, alt: 'Statewide EV under its banner', label: 'Statewide EV', note: 'Its own tab, its own banner', href: sb('screens-games-ev--ev') },
+    ]}
+  />
+
+  <NextUp href={sb('case-study-design-decisions--docs')} title="Design decisions" body="Each one with its date and the reason on record." />
+</Page>

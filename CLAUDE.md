@@ -131,6 +131,22 @@ Spec: `docs/PRD.md`. Source research: `docs/research/`.
   Never weaken that guard or feed real data to the demo.
 - Fetch politely: ≥1.2 s between Lottery requests, and only when the user asks.
 
+## Storybook hub
+
+- The Storybook opens on written pages for product owners and design managers: Start here,
+  Case study, Architecture, then Foundations, Components, Screens and Prototype (the library).
+  Pages are MDX in `web/src/docs/hub/`, built from the blocks in `ui.tsx`.
+- Every number on a page comes from `hub/facts.ts`: repository counts and the product's own
+  rules. Never a Lottery figure, not even a total (owner decision 2026-12-07).
+- Laptop pictures (`hub/desktop/`) are captured from the PUBLIC DEMO only
+  (`web/scripts/capture-hub-desktop.mjs`), then rendered with ls.graphics (see the README there).
+- Branding lives in `.storybook/brand.ts`, `manager-head.html` and `manager-tools.tsx` (the
+  "Open the live app" button). Sidebar order is `storySort` in `preview.tsx`; closed sections
+  and redirects for old story ids are in `manager.ts`. Change them together, and restart
+  Storybook after adding a page or editing a manager file.
+- A design reason the repo does not record is tagged "Draft · to confirm" until the owner
+  writes it.
+
 ## Commands
 
 ```bash

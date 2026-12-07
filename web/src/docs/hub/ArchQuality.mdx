@@ -1,0 +1,56 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { Calculator, FileShield02, Palette, CursorClick01, ShieldTick, GitBranch01, Eye, CheckVerified01, GitMerge, Rocket01, Laptop01, Lightbulb02 } from '@untitledui/icons';
+import side from './desktop/map-side-by-side.webp';
+import { Page, PageHeader, SectionTitle, LaptopRow, NextUp, sb } from './ui';
+import { Gates, Path, InPlainWords, IconCards } from './diagrams';
+import { REPO } from './facts';
+
+<Meta title="Architecture/Quality & release" />
+
+<Page>
+  <PageHeader
+    eyebrow="Architecture · Quality & release"
+    title="Five questions every change must answer."
+    lead={`Every one of the ${REPO.prs} pull requests passed the same gates, and shipped only when the owner said go.`}
+  />
+
+  <SectionTitle eyebrow="The path">From an idea to the live demo</SectionTitle>
+  <Path
+    steps={[
+      { icon: Lightbulb02, label: 'An ask', note: 'From the owner' },
+      { icon: GitBranch01, label: 'A branch', note: 'Its own copy' },
+      { icon: Palette, label: 'Stories', note: 'Every state drawn' },
+      { icon: CheckVerified01, label: 'Five gates', note: 'Below', dark: true },
+      { icon: Eye, label: 'Owner review', note: 'Says go' },
+      { icon: GitMerge, label: 'Merge', note: 'Into main' },
+      { icon: Rocket01, label: 'Live', note: 'Demo republishes' },
+    ]}
+  />
+
+  <SectionTitle eyebrow="The gates">What is checked, in plain questions</SectionTitle>
+  <Gates
+    gates={[
+      { icon: Calculator, question: 'Does the code still fit together?', how: <>Every file type-checks, so a renamed field can't quietly break a screen.</> },
+      { icon: FileShield02, question: 'Could anything private reach the demo?', how: 'The demo is built and scanned for local data and private settings before it can be published.' },
+      { icon: Palette, question: 'Does every state have a picture?', how: 'Each changed page and part has a story on sample data: loading, empty, no data, error.' },
+      { icon: CursorClick01, question: 'Does it work when you click it?', how: 'Changed flows are driven in a real browser, and the screenshots are looked at by eye.' },
+      { icon: ShieldTick, question: 'Does it keep the honesty rules?', how: 'Works offline, no value outside coverage, no "sale date", EV only in its tab, income with its margin of error.' },
+    ]}
+  />
+
+  <InPlainWords>
+    Like a pre-flight checklist: the same five questions, every time, before anything takes off.
+  </InPlainWords>
+
+  <SectionTitle eyebrow="After the merge">Two places update</SectionTitle>
+  <IconCards
+    cards={[
+      { icon: Rocket01, title: 'The demo and this Storybook', body: 'GitHub Pages rebuilds from main a few minutes after the merge, and the deploy is checked.', dark: true },
+      { icon: Laptop01, title: 'The owner’s copy', body: 'The local app moves to the new version. The morning job uses any new script on its next run.' },
+    ]}
+  />
+
+  <LaptopRow shots={[{ src: side, alt: 'Side-by-side maps on sample data', label: 'Shipped through the gates', note: 'Every screen in the app went through the same gates', href: sb('screens-map--map-side-by-side') }]} />
+
+  <NextUp href={sb('foundations-overview--docs')} title="Foundations" body="The monochrome rule, the map palette, type and wording." />
+</Page>

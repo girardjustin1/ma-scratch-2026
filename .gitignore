@@ -24,3 +24,6 @@ __pycache__/
 
 # Local-only views built from Lottery data (never commit)
 web/public/local/
+
+# Raw captures for the hub laptop pictures (src/docs/hub/desktop/README.md)
+web/src/docs/hub/desktop-screens/

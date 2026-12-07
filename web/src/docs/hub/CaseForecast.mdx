@@ -1,0 +1,51 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import hexes from './desktop/map-hexagons.webp';
+import games from './desktop/games.webp';
+import { Page, PageHeader, Lead, SectionTitle, Pipeline, DefList, LaptopRow, Prose, NextUp, sb } from './ui';
+
+<Meta title="Case study/The forecast we did not ship" />
+
+<Page>
+  <PageHeader
+    eyebrow="Case study · The forecast we did not ship"
+    title="Can anything predict where the next claim lands?"
+    lead="A forecast layer was the obvious feature to build. Before building it, the idea was tested the way it would be used: on weeks it had never seen, in regions it had never trained on."
+  />
+
+  <Lead>
+    <p>The answer was no. Nothing beat <b>"the places that are already busy"</b>. So the app describes the past and stops there.</p>
+  </Lead>
+
+  <SectionTitle eyebrow="The study">How it was tested</SectionTitle>
+  <Pipeline
+    steps={[
+      { name: 'Index', what: 'Each store placed in an H3 hexagon. A claim inherits its store’s cell.', where: 'h3' },
+      { name: 'Bin', what: 'Weekly bins, Monday to Sunday. Daily bins would measure the office schedule.' },
+      { name: 'Features', what: 'Volume (stores, past-year mean, season, statewide level) and recency (last weeks, neighbors).' },
+      { name: 'Models', what: 'Three baselines, a regularized Poisson model, and gradient boosting with and without recency.' },
+      { name: 'Validate', what: 'Rolling origin over the last year, plus spatial blocks: tested on regions never trained on.' },
+    ]}
+    caption={<>Script: <code>scripts/hex_study.py</code>. Write-up: <code>docs/hex-study.md</code>. Real results stay on the owner's computer; the write-up shows synthetic numbers only.</>}
+  />
+
+  <SectionTitle eyebrow="What shipped instead">Two descriptive features</SectionTitle>
+  <DefList
+    items={[
+      { term: 'Hexagons on the map', detail: 'The same cells, as a way to read density: listed claims summed per cell, from the same filtered claims as the store bubbles. Cells with no stores are blank. Never a forecast or a "hot zone".', href: sb('screens-map--map-hexagons'), linkText: 'See it' },
+      { term: 'Game pace', detail: 'How fast each prize size of a game has been claimed since launch, compared with games of the same price at the same age. Shown with the statewide trend, because a market slowdown makes many games look "behind".', href: sb('screens-games-ev--games'), linkText: 'See it' },
+    ]}
+  />
+
+  <LaptopRow
+    shots={[
+      { src: hexes, alt: 'Hexagons on sample data: listed claims per cell', label: 'Hexagons', note: 'Density, not a forecast', href: sb('screens-map--map-hexagons') },
+      { src: games, alt: 'Open games with prizes left on sample data', label: 'Open games', note: 'Where pace is shown', href: sb('screens-games-ev--games') },
+    ]}
+  />
+
+  <Prose>
+    <p>A forecast would also need an owner decision that changes the project's first rule: never predict or rank winning stores. The study made that decision easy.</p>
+  </Prose>
+
+  <NextUp href={sb('case-study-process--docs')} title="Process" body="How the work moved, pull request by pull request." />
+</Page>

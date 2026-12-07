@@ -1,0 +1,95 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { Page, PageHeader, SectionTitle, Decision, Prose, NextUp, sb } from './ui';
+import { PRODUCT } from './facts';
+
+<Meta title="Case study/Design decisions" />
+
+<Page>
+  <PageHeader
+    eyebrow="Case study · Design decisions"
+    title="Decisions, with their dates."
+    lead="Each decision below is recorded in the repository (the product spec, the project notes or a pull request), with its date. Where a reason was never written down, it is marked as a draft for the owner to confirm."
+  />
+
+  <SectionTitle eyebrow="The interface">How it looks</SectionTitle>
+
+  <Decision
+    date="Nov 10, 2026"
+    title="A monochrome interface; color only on the map"
+    decided="The interface is black, white and greys. Every palette in the component library is remapped to neutral, so a stray color class still renders grey. Color appears only in the map: tract fills, store bubbles, the pin, and the legend swatches that key them."
+    why="Color is kept for data, so wherever color shows, it means something on the map. Status is shown with an icon and words, never with color."
+    changed="Charts outside the map are grey, and the map’s legend is the only colored part of the panel."
+    draft
+  />
+
+  <Decision
+    date="Nov 10, 2026"
+    title="Lowest income reads darkest"
+    decided="The income ramp is flipped: the lowest-income class is the darkest, the richest the lightest. Listed claims still run light to dark. Both ramps use the same validated steps, with the class nearest the surface clearing 2:1 so it never reads as no data."
+    why="The owner's call. The reason is not written down."
+    draft
+  />
+
+  <Decision
+    date="Nov 16, 2026"
+    title="Less text on the map, every caveat kept"
+    decided="Explanations and caveats moved from always-on paragraphs to info icons. The filters became one row of buttons, each showing its value, with removable chips below for anything off its default. Everything about how the map is drawn moved into one docked panel."
+    why="The owner asked to remove the extraneous text. The honesty rules still apply, so each caveat stays one hover from what it qualifies, and none was deleted."
+    changed="Nothing floats over the map but zoom, re-center, the selection card and, while playing, the playback controls."
+  />
+
+  <SectionTitle eyebrow="The analysis">What it will and will not claim</SectionTitle>
+
+  <Decision
+    date="Nov 10, 2026"
+    title="No weekday test; a listing schedule instead"
+    decided="The planned test of claims by weekday was replaced by a descriptive chart, the Lottery listing schedule, with no test run on it."
+    why="Listed dates follow when the Lottery processes claims, not when tickets were bought. A weekday test would measure the office schedule, not play."
+  />
+
+  <Decision
+    date="Nov 10, 2026"
+    title="Estimated payback may sort the game list, and nowhere else"
+    decided="The game picker may sort by estimated payback (statewide expected value per dollar). It carries the statewide banner, and every estimate above 100% is flagged “check inputs”."
+    why="The owner allowed it as a way to compare games. It stays statewide: it never colors, labels or filters anything on the map, a tooltip, a store card or the place panel."
+    draft
+  />
+
+  <Decision
+    date="Nov 11, 2026"
+    title="No forecast layer; game pace instead"
+    decided="No map layer predicts where claims happen next. Instead, game pace shows how fast each prize size has been claimed since launch, against games of the same price at the same age."
+    why="A weekly backtest found nothing that forecasts next week's listed claims better than each area's past-year rate."
+    changed="Pace is statewide and descriptive: never per store, never “due”."
+  />
+
+  <SectionTitle eyebrow="Running it">How it keeps itself current</SectionTitle>
+
+  <Decision
+    date="Nov 12, 2026"
+    title="A daily job on the owner's Mac"
+    decided={`A background job fetches newly posted days, refreshes prize tables and rebuilds the local view. It runs daily at ${PRODUCT.jobDaily}, and since Nov 30 again on Mondays at ${PRODUCT.jobMonday}.`}
+    why="The Lottery posts each day's list after the day ends, and a posted day never changes, so one look a day is enough. The Monday run catches a Sunday list posted late."
+  />
+
+  <Decision
+    date="Nov 12, 2026"
+    title="Reports live in the app; nothing is emailed"
+    decided={`The ${PRODUCT.reportTypes} reports are published into the Reports tab with unread markers. The plan to email them was dropped.`}
+    why="Keeping reports on the computer means the Lottery data never leaves it, in line with the terms that allow personal download only."
+    draft
+  />
+
+  <Decision
+    date="Nov 16, 2026"
+    title="A Monday look at the week's winners"
+    decided="Each weekly issue lists every listed claim in the area that week, newest first, and a local Mac notification says when a new one is published."
+    why="The owner asked for a Monday check of new winners. The notification is local, and the text never goes anywhere else."
+  />
+
+  <Prose>
+    <p>Everything above is in the repository: <code>docs/PRD.md</code>, the project notes, and the pull requests. The reasons marked draft are written for the owner to confirm or rewrite.</p>
+  </Prose>
+
+  <NextUp href={sb('case-study-the-forecast-we-did-not-ship--docs')} title="The forecast we did not ship" body="The test behind the most important decision." />
+</Page>

@@ -1,0 +1,96 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import mapLaptop from './desktop/map.webp';
+import gamesLaptop from './desktop/games.webp';
+import reportsLaptop from './desktop/reports.webp';
+import sideLaptop from './desktop/map-side-by-side.webp';
+import { Page, Hero, Lead, Prose, SectionTitle, StatRow, LaptopRow, StepStrip, ExploreCards, Feature, Cta, CtaRow, Note, sb } from './ui';
+import { REPO, PRODUCT, HONESTY_RULES, DEMO_URL } from './facts';
+
+<Meta title="Start here/Overview" />
+
+<Page>
+  <Hero
+    eyebrow="Case study · design library"
+    title="Where prizes were claimed. Nothing more."
+    lead={<>A local, offline-first explorer of the Massachusetts Lottery's published scratch-ticket claims, set against Census tract income. It shows <b>where and when</b> prizes over {PRODUCT.claimFloor} were listed, and it <b>never predicts or ranks</b> a winning store.</>}
+    chips={[`${PRODUCT.tabs} tabs`, `${REPO.prs} pull requests`, `${PRODUCT.reportTypes} in-app reports`, `${REPO.stories} stories`]}
+    picture={sideLaptop}
+    pictureAlt="The map in side-by-side mode on a MacBook Pro: tract income on the left, listed claims on the right, on sample data"
+    actions={
+      <CtaRow>
+        <Cta href={sb('case-study-the-problem--docs')} kind="primary">Read the case study</Cta>
+        <Cta href={DEMO_URL} kind="onDark">Open the live app</Cta>
+      </CtaRow>
+    }
+    caption={<>Built {REPO.started} to {REPO.lastPr} with Claude Code as the engineering partner · runs only on its owner's computer · every screen here is sample data</>}
+  />
+
+  <Lead>
+    <p>The Lottery publishes every claimed prize over {PRODUCT.claimFloor}, one day at a time. On its own, the list can't show where claims cluster, how that sits against the neighborhood, or which games are running out of top prizes.</p>
+  </Lead>
+
+  <Prose>
+    <p>This site is the design library for the app and the record of how it was made. The screens are the app's own code. Every claim, store, game and report in them is <b>made-up sample data</b>: the repository is public, and the Lottery's terms allow personal download only. Tract shapes and income are real Census data. <Cta href={sb('start-here-how-to-read-this--docs')}>How to read this site</Cta></p>
+  </Prose>
+
+  <Feature
+    eyebrow="Featured · live on GitHub Pages"
+    title="Try the whole app in your browser"
+    body={<>The public demo is the same code as the real dashboard, on <b>made-up sample data</b>. Every tab works. Nothing to install, no sign-in.</>}
+    tries={[
+      'Filter by radius, dates or game, and watch the chips appear',
+      'Put income and listed claims side by side',
+      'Press Play to run the weeks forward',
+      'Read a weekly report near the sample pin',
+    ]}
+    href={DEMO_URL}
+    cta="Open the live app"
+    picture={mapLaptop}
+    pictureAlt="The map tab of the live demo on a MacBook Pro, on sample data"
+    note={<>Opens the demo in a new tab. <Cta href={sb('start-here-live-demo--docs')}>What differs from the real dashboard</Cta></>}
+  />
+
+  <StatRow
+    stats={[
+      { value: PRODUCT.tabs, label: 'tabs', note: 'Map, games, statewide EV, statistics, model, data, reports, settings' },
+      { value: HONESTY_RULES, label: 'honesty rules', note: 'Written before the first screen, enforced in every one' },
+      { value: PRODUCT.reportTypes, label: 'in-app reports', note: 'Published by a job on this Mac. Never emailed' },
+      { value: REPO.prs, label: 'pull requests', note: `From ${REPO.firstPr} to ${REPO.lastPr}` },
+    ]}
+    caption={`Counted in the repository on ${REPO.readOn}. No number on these pages comes from Lottery data.`}
+  />
+
+  <LaptopRow
+    shots={[
+      { src: mapLaptop, alt: 'The map: tract income, listed claims by store, a 5-mile radius and the docked map panel', label: 'The map', note: 'Listed claims by store, over tract income', href: sb('screens-map--map-page') },
+      { src: gamesLaptop, alt: 'Open games: the top 100 games by largest unclaimed prize, with prizes left', label: 'Open games', note: 'Which games still hold top prizes', href: sb('screens-games-ev--games') },
+      { src: reportsLaptop, alt: 'Reports: a weekly insights issue with the archive beside it', label: 'Reports', note: 'A weekly read of the area, in the app', href: sb('screens-reports--reports') },
+    ]}
+    caption={<>Three of the {PRODUCT.tabs} tabs, captured from the public demo and rendered on a MacBook Pro. Each one opens its story. <Cta href={sb('start-here-the-app-tab-by-tab--docs')}>All tabs</Cta></>}
+  />
+
+  <SectionTitle eyebrow="The short version">How it came together</SectionTitle>
+  <StepStrip
+    steps={[
+      { label: 'Frame', title: 'Rules before screens', body: 'What the data cannot say was written down first: listed dates are not sale dates, missing coverage is not zero, tract income is not buyer income.', href: sb('case-study-honesty-rules--docs'), linkText: 'Honesty rules' },
+      { label: 'Test', title: 'A forecast, tried and dropped', body: 'A weekly backtest asked whether anything predicts where claims happen next. Nothing beat past volume, so no forecast layer shipped.', href: sb('case-study-the-forecast-we-did-not-ship--docs'), linkText: 'The forecast we did not ship' },
+      { label: 'Ship', title: `${REPO.prs} pull requests in three weeks`, body: 'A daily job keeps the local data current. Filters, a docked map panel and in-app reports followed the owner’s use.', href: sb('case-study-process--docs'), linkText: 'Process' },
+    ]}
+  />
+
+  <SectionTitle eyebrow="Explore">What is in this library</SectionTitle>
+  <ExploreCards
+    cards={[
+      { eyebrow: 'Case study', title: 'The problem and the rules', body: 'What the public list hides, and the rules every screen answers to.', href: sb('case-study-the-problem--docs'), linkText: 'Start the case study', meta: '5 pages' },
+      { eyebrow: 'Case study', title: 'Design decisions', body: 'Each decision with its date, the reason on record, and what it changed.', href: sb('case-study-design-decisions--docs'), linkText: 'Decisions' },
+      { eyebrow: 'Architecture', title: 'How it is built', body: 'From the Lottery’s public lists to a map that loads with the network off.', href: sb('architecture-system-overview--docs'), linkText: 'System overview', meta: '3 pages' },
+      { eyebrow: 'Foundations', title: 'Grey, so the map can speak', body: 'The monochrome rule, the map palette, type and the words the app may use.', href: sb('foundations-overview--docs'), linkText: 'Foundations' },
+      { eyebrow: 'Screens', title: 'Every tab, every state', body: 'The map in four modes, games, EV, statistics, reports, settings and the location prompt.', href: sb('screens-map--map-page'), linkText: 'Screens' },
+      { eyebrow: 'Report designs', title: 'Five in-app reports', body: 'Weekly, monthly, nearby, featured and +EV issues, as the Reports tab shows them.', href: sb('screens-report-designs--weekly'), linkText: 'Report designs' },
+    ]}
+  />
+
+  <Note title="Where things stand">
+    The real dashboard runs on its owner's computer, kept current by a job that runs daily at {PRODUCT.jobDaily} and again on Mondays at {PRODUCT.jobMonday}. The public <Cta href="https://girardjustin1.github.io/ma-scratch-2026/">demo</Cta> is the same app on sample data.
+  </Note>
+</Page>
