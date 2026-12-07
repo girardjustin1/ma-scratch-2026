@@ -1,0 +1,29 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import mapLaptop from './desktop/map.webp';
+import { Page, PageHeader, StepStrip, LaptopRow, NextUp, sb } from './ui';
+import { REPO, PRODUCT, HONESTY_RULES } from './facts';
+
+<Meta title="Start here/In 60 seconds" />
+
+<Page>
+  <PageHeader
+    eyebrow="Start here · In 60 seconds"
+    title="MA Scratch Claims in 60 seconds."
+    lead="One page, four points. Each one links to the page that tells it in full."
+  />
+
+  <StepStrip
+    steps={[
+      { label: 'The problem', title: 'A public list nobody can read', body: <>The Lottery lists every claimed prize over {PRODUCT.claimFloor}, day by day. You can't see the pattern from a list.</>, href: sb('case-study-the-problem--docs'), linkText: 'The problem' },
+      { label: 'The answer', title: 'A map, honest about its limits', body: <>Listed claims by store, over tract income, with {HONESTY_RULES} rules about what the data can and cannot say.</>, href: sb('case-study-honesty-rules--docs'), linkText: 'Honesty rules' },
+      { label: 'The test', title: 'No forecast, on purpose', body: 'A backtest found nothing predicts next week better than past volume. So the app describes and never predicts.', href: sb('case-study-the-forecast-we-did-not-ship--docs'), linkText: 'The forecast we did not ship' },
+      { label: 'The build', title: `${REPO.prs} PRs, local and offline`, body: <>React, MapLibre and Untitled UI on a Python data job. It loads with the network off. Reports stay in the app.</>, href: sb('architecture-system-overview--docs'), linkText: 'System overview' },
+    ]}
+  />
+
+  <LaptopRow
+    shots={[{ src: mapLaptop, alt: 'The map tab on a MacBook Pro, on sample data', label: 'The map', note: 'Sample data. The real dashboard runs only on its owner’s computer.', href: sb('screens-map--map-page') }]}
+  />
+
+  <NextUp href={sb('start-here-how-to-read-this--docs')} title="How to read this" body="What is real here, what is sample, and where to look." />
+</Page>

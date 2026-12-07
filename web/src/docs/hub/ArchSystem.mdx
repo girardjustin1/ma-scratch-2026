@@ -1,0 +1,70 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { Globe01, Laptop01, Map01, Clock, Download01, Building07, LayersThree01, File06, Bell01, Monitor01, Dataflow03, Calendar, Inbox01, Ticket01 } from '@untitledui/icons';
+import map from './desktop/map.webp';
+import data from './desktop/data.webp';
+import { Page, PageHeader, SectionTitle, LaptopRow, NextUp, sb } from './ui';
+import { Journey, Routine, Stack, InPlainWords, IconCards } from './diagrams';
+import { PRODUCT } from './facts';
+
+<Meta title="Architecture/System overview" />
+
+<Page>
+  <PageHeader
+    eyebrow="Architecture · System overview"
+    title="How a prize on a public list becomes a dot on the map."
+    lead="Three places, one direction. The Lottery publishes, a small job on the owner's Mac collects and tidies, and the app draws. No server, no account, no cloud."
+  />
+
+  <Journey
+    highlight={1}
+    stations={[
+      { icon: Globe01, place: 'On the internet', title: 'The Lottery’s public lists', body: 'Every claimed prize over $600, posted the day after. Plus the games on sale and the licensed stores.', items: ['Winners, one day at a time', 'Games and prizes left', 'Store locator'] },
+      { icon: Laptop01, place: 'On the owner’s Mac', title: 'A morning job', body: 'Wakes up on its own, fetches only what is new, matches each claim to a store and each store to a neighborhood.', items: ['Polite: one request at a time', 'Never overwrites what it saved', 'Writes nothing to the internet'] },
+      { icon: Map01, place: 'On screen', title: 'The app', body: 'Reads what the job built and draws it. Works with the Wi-Fi off.', items: ['The map and every tab', 'Reports in the app', 'Nothing to log in to'] },
+    ]}
+    links={['downloaded once a day', 'one file, rebuilt']}
+  />
+
+  <InPlainWords>
+    Think of a newspaper archive. The Lottery prints a page every day; the job clips the new page each morning and files it; the app is the reading room.
+  </InPlainWords>
+
+  <SectionTitle eyebrow="Every morning">What the job does, in order</SectionTitle>
+  <Routine
+    beats={[
+      { icon: Clock, time: PRODUCT.jobDaily, title: 'Wakes up', body: 'The Mac starts it on schedule. Mondays it looks again at 11:00 for a late Sunday list.' },
+      { icon: Download01, title: 'Fetches what is new', body: 'Only the days it does not have yet. A day not posted yet is asked for tomorrow.' },
+      { icon: Building07, title: 'Finds the store', body: 'Each claim names a town and a store; the job places the store on the map.' },
+      { icon: LayersThree01, title: 'Adds the neighborhood', body: 'Each store sits in a Census tract, with that tract’s median income.' },
+      { icon: File06, title: 'Rebuilds the map file', body: 'One file the app reads, so the app never waits on the internet.' },
+      { icon: Bell01, title: 'Publishes reports', body: 'New weekly or monthly issues go into the Reports tab. A Mac notification on Mondays.' },
+    ]}
+    caption={`A normal morning takes ${PRODUCT.jobRuntime}. If anything fails, the next morning simply tries again.`}
+  />
+
+  <LaptopRow shots={[{ src: map, alt: 'The map tab on a MacBook Pro, on sample data', label: 'Where it ends up', note: 'The map, drawn from the file the job rebuilt. Sample data.', href: sb('screens-map--map-page') }]} />
+
+  <SectionTitle eyebrow="What it is made of">Five layers, top to bottom</SectionTitle>
+  <Stack
+    layers={[
+      { icon: Monitor01, name: 'What you see', plain: 'The screens, buttons and panels', tools: ['React', 'TypeScript', 'Untitled UI', 'Tailwind'] },
+      { icon: Map01, name: 'The map', plain: 'Neighborhoods, stores and hexagons, drawn offline', tools: ['MapLibre', 'H3', 'Turf'] },
+      { icon: Inbox01, name: 'The reports and charts', plain: 'Weekly issues and every chart in the app', tools: ['React Email', 'Observable Plot'] },
+      { icon: Dataflow03, name: 'The data kitchen', plain: 'Fetches, matches and tidies the lists', tools: ['Python', 'DuckDB', 'pandas', 'Shapely'] },
+      { icon: Calendar, name: 'The alarm clock', plain: 'Starts the job every morning, even after a restart', tools: ['launchd', 'uv'] },
+    ]}
+  />
+
+  <SectionTitle eyebrow="Where the data comes from">Three sources, one of them private</SectionTitle>
+  <IconCards
+    cards={[
+      { icon: Ticket01, eyebrow: 'Mass Lottery · private', title: 'Claims, games, stores', body: 'Personal, non-commercial use only. It stays on the owner\u2019s computer.', dark: true },
+      { icon: LayersThree01, eyebrow: 'US Census Bureau · public', title: 'Neighborhoods and income', body: 'Public domain: tract shapes and median household income, with margins of error.' },
+      { icon: Globe01, eyebrow: 'Only when switched online', title: 'Address lookup and map tiles', body: 'Google finds an address; Mapbox draws streets and satellite. Off by default.' },
+    ]}
+  />
+
+  <LaptopRow shots={[{ src: data, alt: 'The Data tab: sources, freshness and coverage, on sample data', label: 'The Data tab', note: 'The same sources, listed in the app with when each was last fetched', href: sb('screens-analysis-data--data') }]} />
+
+  <NextUp href={sb('architecture-privacy-the-public-demo--docs')} title="Privacy & the public demo" body="What never leaves the computer, and how that is checked." />
+</Page>

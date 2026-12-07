@@ -1,0 +1,53 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import side from './desktop/map-side-by-side.webp';
+import reports from './desktop/reports.webp';
+import games from './desktop/games.webp';
+import { Page, PageHeader, Feature, SectionTitle, DefList, LaptopRow, NextUp, sb } from './ui';
+import { PRODUCT, DEMO_URL } from './facts';
+
+<Meta title="Start here/Live demo" />
+
+<Page>
+  <PageHeader
+    eyebrow="Start here · Live demo"
+    title="Open the app. Click anything."
+    lead="The whole app runs on GitHub Pages on made-up sample data, the same code as the real dashboard. Nothing to install and no sign-in."
+  />
+
+  <Feature
+    eyebrow="Live on GitHub Pages"
+    title="The real app, on sample data"
+    body={<>All {PRODUCT.tabs} tabs work: filter the map, play a date range, open a store, read a weekly report. Claims, stores and games are <b>made up</b>; tract shapes and income are real Census data.</>}
+    tries={[
+      'Change the radius or listed dates, and watch the chips appear under the filters',
+      'Turn on Side by side to set income beside listed claims',
+      'Press Play to run the date range forward, week by week',
+      'Open Reports to read a weekly issue near the sample pin',
+    ]}
+    href={DEMO_URL}
+    cta="Open the live app"
+    picture={side}
+    pictureAlt="The app on a MacBook Pro: income and listed claims side by side, on sample data"
+    note="Opens girardjustin1.github.io in a new tab. The demo makes no network requests beyond the page itself: no place lookup, no basemap tiles."
+  />
+
+  <SectionTitle eyebrow="What is different from the real one">Demo and real, side by side</SectionTitle>
+  <DefList
+    items={[
+      { term: 'Data', meta: 'demo', detail: 'Made-up claims, games, stores and reports around a sample pin. The real dashboard reads the Lottery’s lists on its owner’s computer.' },
+      { term: 'Network', meta: 'demo', detail: 'Off, and the switch is hidden. There is no address lookup and no streets or satellite basemap.' },
+      { term: 'Reports', meta: 'demo', detail: 'A fixed sample archive. The real app publishes new issues from a daily job.' },
+      { term: 'Everything else', meta: 'same', detail: 'Same code, same components, same rules about what the data can say.' },
+    ]}
+  />
+
+  <LaptopRow
+    shots={[
+      { src: games, alt: 'Open games in the demo', label: 'Open games', href: DEMO_URL },
+      { src: reports, alt: 'Reports in the demo', label: 'Reports', href: DEMO_URL },
+    ]}
+    caption="Each picture opens the live demo."
+  />
+
+  <NextUp href={sb('start-here-in-60-seconds--docs')} title="In 60 seconds" body="The whole case in four points." />
+</Page>

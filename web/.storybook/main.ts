@@ -12,7 +12,9 @@ const config: StorybookConfig = {
   stories: ['../src/**/*.mdx', '../src/**/*.stories.@(ts|tsx)'],
   addons: ['@storybook/addon-docs'],
   framework: { name: '@storybook/react-vite', options: {} },
-  core: { disableTelemetry: true },
+  // No Storybook onboarding checklist or update notices: this site is for readers, not setup.
+  core: { disableTelemetry: true, disableWhatsNewNotifications: true },
+  features: { sidebarOnboardingChecklist: false, menuOnboardingChecklist: false },
   env: (config) => (demo ? Object.fromEntries(Object.entries(config ?? {}).filter(([k]) => !isPrivateKey(k))) : config ?? {}),
   viteFinal: (config) => {
     if (!demo) return config;

@@ -1,0 +1,68 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { Laptop01, Globe01, Ticket01, MarkerPin01, Key01, Inbox01, Code02, Monitor01, Palette, Download01, Wifi, XCircle, ShieldTick, FileShield02, EyeOff } from '@untitledui/icons';
+import settings from './desktop/settings.webp';
+import map from './desktop/map.webp';
+import { Page, PageHeader, SectionTitle, LaptopRow, NextUp, Cta, sb } from './ui';
+import { Boundary, IconCards, InPlainWords } from './diagrams';
+import { DEMO_URL } from './facts';
+
+<Meta title="Architecture/Privacy & the public demo" />
+
+<Page>
+  <PageHeader
+    eyebrow="Architecture · Privacy & the public demo"
+    title="Public code. Private data. A line that never moves."
+    lead="Anyone can read the code and click the demo. The Lottery data, the owner's places and the keys stay on one computer, and the build checks that they never get out."
+  />
+
+  <Boundary
+    inside={{ icon: Laptop01, title: 'On the owner’s Mac', items: [
+      { icon: Ticket01, text: 'The Lottery data and everything built from it' },
+      { icon: Inbox01, text: 'The report archive' },
+      { icon: MarkerPin01, text: 'Saved places and the home pin' },
+      { icon: Key01, text: 'API keys and tokens' },
+    ] }}
+    outside={{ icon: Globe01, title: 'On the internet', items: [
+      { icon: Code02, text: 'The code, in a public repository' },
+      { icon: Monitor01, text: 'The demo, on made-up sample data' },
+      { icon: Palette, text: 'This Storybook' },
+    ] }}
+    crossings={[
+      { mark: '←', title: 'In, once a day', body: 'The Lottery’s public lists, fetched by the morning job.' },
+      { mark: '⇄', title: 'Only when switched online', body: 'An address typed into lookup goes to Google; map tiles come from Mapbox.' },
+      { mark: '✕', title: 'Never out', body: 'Claims, stores, reports, places, keys. Nothing is emailed or uploaded.' },
+    ]}
+  />
+
+  <InPlainWords>
+    The app is a locked diary with a public table of contents: you can see how it is built, but not what is written in it.
+  </InPlainWords>
+
+  <SectionTitle eyebrow="Offline first">The Wi-Fi switch starts off</SectionTitle>
+  <IconCards
+    cards={[
+      { icon: EyeOff, eyebrow: 'At start', title: 'Offline', body: 'No network request at all. The map runs on outlines bundled with the app.', dark: true },
+      { icon: Wifi, eyebrow: 'Switched on by you', title: 'Online, for two things', body: 'Address suggestions and street or satellite maps. Nothing else is sent.' },
+      { icon: Download01, eyebrow: 'In the background', title: 'The morning job', body: 'Separate from the app. Only to the Lottery\u2019s public pages, and only to read.' },
+    ]}
+  />
+
+  <SectionTitle eyebrow="The public demo">The same app, wearing sample data</SectionTitle>
+  <LaptopRow
+    shots={[
+      { src: map, alt: 'The demo map on sample data', label: 'The demo', note: 'Made-up claims, stores and reports around a sample pin', href: DEMO_URL },
+      { src: settings, alt: 'Settings in the demo: a sample pin, lookup off', label: 'Lookup is off', note: 'No address can be typed in or saved', href: sb('screens-settings--settings-demo') },
+    ]}
+    caption={<>Both pictures open their page. <Cta href={DEMO_URL}>Open the live demo</Cta></>}
+  />
+
+  <IconCards
+    cards={[
+      { icon: FileShield02, title: 'A guard on every build', body: <>Before the demo is published, a check looks through every file it would put online. Local data, a data file, or any value from the private settings file stops the release. It compares values and never prints them.</>, dark: true },
+      { icon: XCircle, title: 'What can never be in the demo', body: 'A real claim, store or date, even as a total; a saved address, in a link, a commit or a sample file; a key.' },
+      { icon: ShieldTick, title: 'Why it matters', body: 'The Lottery allows personal, non-commercial download only. Keeping the data on one computer keeps the project inside those terms.' },
+    ]}
+  />
+
+  <NextUp href={sb('architecture-quality-release--docs')} title="Quality & release" body="The checks every change passes before it ships." />
+</Page>

@@ -1,0 +1,51 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { Page, PageHeader, SectionTitle, Timeline, StatRow, Prose, NextUp, sb } from './ui';
+import { REPO } from './facts';
+
+<Meta title="Case study/Process" />
+
+<Page>
+  <PageHeader
+    eyebrow="Case study · Process"
+    title={`${REPO.prs} pull requests, ${REPO.started} to ${REPO.lastPr}.`}
+    lead="The work started with research and a data audit, not a screen. Each pull request after that shipped one thing the owner could use the same day."
+  />
+
+  <StatRow
+    stats={[
+      { value: REPO.prs, label: 'pull requests', note: 'Each reviewed and merged on the owner’s go-ahead' },
+      { value: REPO.commits, label: 'commits on main', note: 'Merges included' },
+      { value: REPO.appComponents, label: 'app components', note: <>On {REPO.uuiFiles} Untitled UI files, kept close to upstream</> },
+      { value: REPO.stories, label: 'stories', note: 'Before these pages were added' },
+    ]}
+    caption={`Read from git and GitHub on ${REPO.readOn}.`}
+  />
+
+  <SectionTitle eyebrow="Timeline">What shipped, in order</SectionTitle>
+  <Timeline
+    events={[
+      { date: 'Nov 10', tag: '#1', title: 'Research, a data audit and a design prototype', body: 'Where the data comes from and what it can support, before any interface. Storybook from day one.' },
+      { date: 'Nov 10', tag: '#2', title: 'The monochrome redesign', body: 'Untitled UI, a black-and-white interface, store pins and cards, the game picker, place details.' },
+      { date: 'Nov 10', tag: '#3', title: 'Real EV, prize tables and playback', body: 'Statewide expected value, prize tables, store tiers, playback over time and trending stores.' },
+      { date: 'Nov 10', tag: '#4', title: 'Report designs', body: 'Weekly and monthly digests, the nearby alert, featured tickets and the +EV watch.' },
+      { date: 'Nov 11', tag: '#5', title: 'Winners by ticket', body: 'The legend breaks listed claims down by ticket price, prize size and game.' },
+      { date: 'Nov 15', tag: '#6', title: 'Game pace and the hex study', body: 'The forecast was tested and dropped; game pace shipped instead.' },
+      { date: 'Nov 15', tag: '#7', title: 'Tracts or hexagons', body: 'A second way to draw the map.' },
+      { date: 'Nov 15', tag: '#8', title: 'Deep links, Reports and the daily job', body: 'Filters in the URL, reports inside the app, and the job that keeps the data current.' },
+      { date: 'Nov 15', tag: '#9', title: 'The public demo', body: 'The app and Storybook on GitHub Pages, on sample data, behind a build guard.' },
+      { date: 'Nov 16', tag: '#10', title: 'Saved places', body: 'Look up an address once, save it on the computer, and center the map and reports on it.' },
+      { date: 'Nov 16', tag: '#11', title: 'Weekly winners and the location prompt', body: 'The Monday winners list and notification, a location button, address suggestions.' },
+      { date: 'Nov 16', tag: '#12', title: 'One filter row, one map panel', body: 'Filter chips, a docked panel, streets and satellite basemaps, and less text.' },
+      { date: 'Nov 30', tag: '#13', title: 'A second Monday run', body: 'The job looks again at 11:00 on Mondays for a Sunday list posted late.' },
+    ]}
+  />
+
+  <SectionTitle eyebrow="How the work ran">A few habits</SectionTitle>
+  <Prose>
+    <p><b>Spec first.</b> The product spec named the honesty rules, the sample gates and the acceptance checks before the first screen, and every milestone was held to them.</p>
+    <p><b>Storybook as the design surface.</b> Every page and state has a story on sample data, so a design can be reviewed without the real data or a server.</p>
+    <p><b>Test the tempting feature.</b> The forecast was built far enough to be scored honestly, then left out.</p>
+  </Prose>
+
+  <NextUp href={sb('architecture-system-overview--docs')} title="Architecture: system overview" />
+</Page>

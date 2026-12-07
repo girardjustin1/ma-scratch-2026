@@ -1,0 +1,16 @@
+<!-- The app's mark as the tab icon. Sidebar typography tuned for the hub. -->
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b0b0b'/%3E%3Ccircle cx='16' cy='16' r='5.6' fill='none' stroke='%23fff' stroke-width='2.8'/%3E%3C/svg%3E" />
+<style>
+  /* Section headings: small caps, quieter, more air above. */
+  .sidebar-subheading { margin-top: 10px; }
+  .sidebar-subheading button, .sidebar-subheading > * { letter-spacing: 0.12em !important; font-size: 11px !important; color: #6f6e69 !important; }
+  /* The open page: a solid ink row, like the app's selected tab. */
+  .sidebar-item[data-selected="true"] { background: #0b0b0b !important; color: #fff !important; border-radius: 8px; }
+  .sidebar-item[data-selected="true"] svg { color: #fff !important; }
+  .sidebar-item { border-radius: 8px; }
+  /* The logo gets room to breathe. */
+  .sidebar-header { padding-top: 6px; padding-bottom: 6px; }
+  .sidebar-header img { max-height: 44px; max-width: 220px !important; width: 220px; height: auto; }
+  /* Page and story icons in ink, not Storybook's default orange and blue. */
+  .sidebar-item svg { color: #6f6e69 !important; }
+</style>

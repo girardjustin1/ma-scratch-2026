@@ -1,0 +1,66 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import map from './desktop/map.webp';
+import hexes from './desktop/map-hexagons.webp';
+import side from './desktop/map-side-by-side.webp';
+import games from './desktop/games.webp';
+import ev from './desktop/ev.webp';
+import stats from './desktop/statistics.webp';
+import model from './desktop/model.webp';
+import data from './desktop/data.webp';
+import reports from './desktop/reports.webp';
+import settings from './desktop/settings.webp';
+import { Page, PageHeader, SectionTitle, LaptopRow, Prose, NextUp, Cta, sb } from './ui';
+import { PRODUCT, GATES } from './facts';
+
+<Meta title="Start here/The app, tab by tab" />
+
+<Page>
+  <PageHeader
+    eyebrow="Start here · The app, tab by tab"
+    title={`All ${PRODUCT.tabs} tabs, on a laptop.`}
+    lead="Captured from the public demo, so every claim, store and report is sample data. Each picture opens its story."
+  />
+
+  <SectionTitle eyebrow="Map">Where claims were listed</SectionTitle>
+  <Prose>
+    <p>The header says <b>what data</b>: radius, listed dates, games, prize size, stores. The panel on the left says <b>how it is drawn</b>: basemap, tracts or hexagons, side by side, play over time. Color appears only on the map.</p>
+  </Prose>
+  <LaptopRow shots={[{ src: map, alt: 'The map: income by tract with stores sized by listed claims', label: 'Tracts', note: 'Median income by tract, stores by listed claims', href: sb('screens-map--map-page') }]} />
+  <LaptopRow
+    shots={[
+      { src: hexes, alt: 'The map in hexagons: listed claims summed per H3 cell', label: 'Hexagons', note: 'Listed claims per cell. Never a forecast', href: sb('screens-map--map-hexagons') },
+      { src: side, alt: 'Two synced maps: income on the left, listed claims on the right', label: 'Side by side', note: 'Two metrics, one view, moved together', href: sb('screens-map--map-side-by-side') },
+    ]}
+  />
+
+  <SectionTitle eyebrow="Games and money">Which games still hold prizes</SectionTitle>
+  <LaptopRow
+    shots={[
+      { src: games, alt: 'Open games: the top 100 by largest unclaimed prize', label: 'Open games', note: 'Top prizes left, and how fast they are going', href: sb('screens-games-ev--games') },
+      { src: ev, alt: 'Statewide EV: estimated payback per dollar, with the statewide banner', label: 'Statewide EV', note: 'Statewide only. Never on the map', href: sb('screens-games-ev--ev') },
+    ]}
+  />
+
+  <SectionTitle eyebrow="Analysis">Only above the sample gate</SectionTitle>
+  <Prose>
+    <p>A statistic appears only with {GATES.statsTracts}+ covered tracts behind it. The model stays off until {GATES.mlWeeks} weeks, {GATES.mlTracts} tracts and {GATES.mlClaims} claims.</p>
+  </Prose>
+  <LaptopRow
+    shots={[
+      { src: stats, alt: 'Statistics: income against listed claims, with intervals and adjusted p-values', label: 'Statistics', note: 'Association, never cause', href: sb('screens-analysis-data--statistics') },
+      { src: model, alt: 'Model: below the data gate, so nothing is shown', label: 'Model', note: 'Below its gate, it says so', href: sb('screens-analysis-data--model') },
+    ]}
+  />
+
+  <SectionTitle eyebrow="Your copy">Data, reports and places</SectionTitle>
+  <LaptopRow
+    shots={[
+      { src: data, alt: 'Data: sources, rows, last fetched, and the coverage manifest', label: 'Data', note: 'Sources, freshness and coverage', href: sb('screens-analysis-data--data') },
+      { src: reports, alt: 'Reports: a weekly insights issue and its archive', label: 'Reports', note: 'Published in the app. Never sent', href: sb('screens-reports--reports') },
+      { src: settings, alt: 'Settings: the active place, its radius and saved places', label: 'Settings', note: 'Where the radius starts', href: sb('screens-settings--settings') },
+    ]}
+    caption={<>MacBook Pro renders made with ls.graphics from the <Cta href="https://girardjustin1.github.io/ma-scratch-2026/">public demo</Cta>. How they are made: <code>src/docs/hub/desktop/README.md</code>.</>}
+  />
+
+  <NextUp href={sb('case-study-the-problem--docs')} title="Case study: the problem" />
+</Page>

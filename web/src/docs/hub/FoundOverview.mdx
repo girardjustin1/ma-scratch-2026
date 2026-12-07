@@ -1,0 +1,46 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import map from './desktop/map.webp';
+import { Page, PageHeader, SectionTitle, Prose, DefList, DoDont, Ramp, LaptopRow, NextUp, sb } from './ui';
+import { ramps, bubbles, pin, noData } from '../../theme/tokens';
+import { PRODUCT } from './facts';
+
+<Meta title="Foundations/Overview" />
+
+<Page>
+  <PageHeader
+    eyebrow="Foundations · Overview"
+    title="Grey everywhere, so the map can speak."
+    lead="One rule shapes the whole look: the interface is black, white and greys, and color belongs to the data on the map."
+  />
+
+  <LaptopRow shots={[{ src: map, alt: 'The map tab: grey interface, colored map', label: 'The rule in one screen', note: 'Every control is grey. The tracts, stores and pin carry the color.', href: sb('screens-map--map-page') }]} />
+
+  <SectionTitle eyebrow="Principles">Four rules for the interface</SectionTitle>
+  <DefList
+    items={[
+      { term: 'Color means data', detail: 'Every palette in the component library is remapped to neutral, so a stray color class still renders grey. Color appears only on the map and in the legend swatches that key it.', href: sb('foundations-tokens--colors'), linkText: 'Colors' },
+      { term: 'Status is words', detail: 'A state (offline, below gate, check inputs) is an icon and a label, never a color.', href: sb('foundations-tokens--controls'), linkText: 'Controls' },
+      { term: 'Wording is a component', detail: 'Labels and caveats live in one file, so "listed date" is never "sale date" anywhere. The words are designed like the controls.', href: sb('foundations-tokens--wording'), linkText: 'Wording' },
+      { term: 'Quiet by default', detail: 'Caveats sit behind info icons, one hover from what they qualify, instead of in paragraphs on the map. None is ever deleted.' },
+    ]}
+  />
+
+  <SectionTitle eyebrow="The map palette">Where color is allowed</SectionTitle>
+  <Prose>
+    <p>Each ramp has {PRODUCT.mapClasses} classes, checked with a palette validator on light and dark backgrounds: one hue, steady steps, and the lightest class clear of the background so it never reads as no data.</p>
+  </Prose>
+  <div className="my-4">
+    <Ramp name="Median income" note="Flipped: the lowest income is darkest" steps={ramps.income.light} />
+    <Ramp name="Listed claims" note="Light to dark, low to high" steps={ramps.claims.light} />
+    <Ramp name="Stores by listed claims" note="The top class is green, so the busiest stores stand out" steps={bubbles.light.ramp} />
+    <Ramp name="Pin and no data" note="The search pin, and the hatch for tracts with no data" steps={[pin.light, noData.light.fill, noData.light.line]} />
+  </div>
+
+  <SectionTitle eyebrow="In practice">What the system allows</SectionTitle>
+  <DoDont
+    dos={['Grey controls, cards and charts', 'Color on tract fills, store bubbles, the pin and their legend', 'An icon and words for every state', 'Inter for text, JetBrains Mono for numbers in tables']}
+    donts={['A colored button, badge or chart outside the map', 'A color that means "good" or "bad"', 'A caveat removed to save space', '"Sale date", "win date" or a time of day']}
+  />
+
+  <NextUp href={sb('foundations-tokens--colors')} title="Tokens: colors" body="Every neutral and semantic token, light and dark." />
+</Page>

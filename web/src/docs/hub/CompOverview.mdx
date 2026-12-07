@@ -1,0 +1,44 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import side from './desktop/map-side-by-side.webp';
+import { Page, PageHeader, SectionTitle, ExploreCards, DefList, LaptopRow, Prose, NextUp, sb } from './ui';
+import { REPO, LIBRARY } from './facts';
+
+<Meta title="Components/Overview" />
+
+<Page>
+  <PageHeader
+    eyebrow="Components · Overview"
+    title="The parts the screens are made of."
+    lead={`${REPO.appComponents} app components, built on ${REPO.uuiFiles} Untitled UI files kept close to upstream. Grouped here by the job they do on screen.`}
+  />
+
+  <ExploreCards
+    cards={[
+      { eyebrow: 'What data', title: 'Filters', body: 'One row of buttons, each showing its value; chips for anything changed; the game picker.', href: sb('components-filters--filters'), linkText: 'Filters', meta: `${LIBRARY.filters} stories` },
+      { eyebrow: 'How it is drawn', title: 'Map panel', body: 'Basemap, tracts or hexagons, side by side, play, and the key for each map.', href: sb('components-map-panel--map-panel'), linkText: 'Map panel', meta: `${LIBRARY.mapPanel} stories` },
+      { eyebrow: 'Point and pick', title: 'Tract & store details', body: 'Tooltip, pinned card and detail panel, including tracts outside coverage.', href: sb('components-tract-store-details--tooltip-covered'), linkText: 'Details', meta: `${LIBRARY.details} stories` },
+      { eyebrow: 'Statewide', title: 'Games & EV', body: 'Open games, prizes left with pace, the winner timeline and statewide EV.', href: sb('components-games-ev--top-100-open-games'), linkText: 'Games & EV', meta: `${LIBRARY.games} stories` },
+      { eyebrow: 'Gated', title: 'Analysis', body: 'Results only above their sample gate; below it, what is missing.', href: sb('components-analysis--stat-result-card'), linkText: 'Analysis', meta: `${LIBRARY.analysis} stories` },
+      { eyebrow: 'Trust', title: 'Data honesty', body: 'Caveats, income with its margin of error, and where each dataset comes from.', href: sb('components-data-honesty--caveats'), linkText: 'Data honesty', meta: `${LIBRARY.honesty} stories` },
+    ]}
+  />
+
+  <LaptopRow shots={[{ src: side, alt: 'The map screen, where the filters, map panel and details come together', label: 'Where they meet', note: 'Filters across the top, the map panel on the left, details on pick', href: sb('screens-map--map-side-by-side') }]} />
+
+  <SectionTitle eyebrow="Rules">How to use them</SectionTitle>
+  <DefList
+    items={[
+      { term: 'One home per job', detail: 'The header says what data; the panel says how it is drawn. Nothing floats over the map except zoom, re-center, the selection card and, while playing, the playback controls.' },
+      { term: 'Every state has a story', detail: 'Loading, empty, outside coverage, below the gate, offline, no key. A state without a story is not done.' },
+      { term: 'No data is not zero', detail: 'A component that shows a count shows "no data" outside coverage, never 0.' },
+      { term: 'Untitled UI stays upstream', detail: 'Base components are copied in and kept close to the original. App components wrap them instead of editing them.' },
+      { term: 'Sample data only', detail: `Every story runs on synthetic fixtures. Place details (${LIBRARY.placeDetails} stories) run on made-up places.`, href: sb('components-place-details--loaded'), linkText: 'Place details' },
+    ]}
+  />
+
+  <Prose>
+    <p>The full screens these parts make up are under <b>Screens</b>, and the report layouts under <b>Report designs</b>.</p>
+  </Prose>
+
+  <NextUp href={sb('components-filters--filters')} title="Filters" />
+</Page>

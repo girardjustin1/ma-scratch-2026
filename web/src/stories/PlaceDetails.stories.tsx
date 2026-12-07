@@ -95,6 +95,8 @@ const sparse: PlaceResult = {
 const meta: Meta<typeof PlaceDetailsView> = {
   title: 'Components/Place details',
   component: PlaceDetailsView,
+  tags: ['autodocs'],
+  parameters: { docs: { description: { component: 'Google place details for a store, shown only when the app is online and the user opens a store. Every state has a story: loaded, low confidence, closed, loading, no key, not found and errors. Made-up places only.' } } },
   args: { store, now: afternoon },
   decorators: [(Story) => <div className="w-[420px] max-w-full bg-primary p-5"><Story /></div>],
 };
