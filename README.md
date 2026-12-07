@@ -1,9 +1,76 @@
-# ma-scratch-2026
+# MA Scratch Claims
 
-Local, offline-first dashboard exploring how Massachusetts scratch-ticket claims listed by the
-Lottery (prizes of about $600 and up) relate to Census tract income, geography, game and date.
+**Where prizes were claimed. Nothing more.**
 
-Descriptive only. It never predicts or ranks winning stores.
+A map-first explorer of the Massachusetts Lottery's published scratch-ticket claims, set against
+Census tract income. It shows *where* and *when* prizes over $600 were listed, and it never
+predicts or ranks a winning store.
+
+**[Open the live app](https://girardjustin1.github.io/ma-scratch-2026/)** · **[Read the case study](https://girardjustin1.github.io/ma-scratch-2026/storybook/?path=/docs/start-here-overview--docs)**
+
+<a href="https://girardjustin1.github.io/ma-scratch-2026/"><img src="web/src/docs/hub/desktop/map-side-by-side.webp" alt="The map in side-by-side mode on a MacBook Pro: tract income on the left, listed claims on the right, on sample data" width="100%"></a>
+
+The live app runs in your browser on made-up sample data. Nothing to install, no sign-in.
+
+## In 60 seconds
+
+| | |
+|---|---|
+| **The problem** | The Lottery lists every claimed prize over $600, one day at a time. You can't see a pattern in a list. |
+| **The answer** | A map of listed claims by store, over neighborhood income, with seven written rules about what the data can and cannot say. |
+| **The test** | A backtest found nothing predicts next week better than past volume. So the app describes and never predicts. |
+| **The build** | 13 pull requests in three weeks, built with Claude Code as the engineering partner. It runs on its owner's computer, offline. |
+
+## What you can do in it
+
+<table>
+<tr>
+<td width="50%"><img src="web/src/docs/hub/desktop/map.webp" alt="The Map tab on a MacBook Pro, on sample data"><br><b>Map.</b> Filter by distance, dates or game. Color the tracts by income or by claims, and press Play to run the weeks forward.</td>
+<td width="50%"><img src="web/src/docs/hub/desktop/games.webp" alt="The Open games tab on a MacBook Pro, on sample data"><br><b>Open games.</b> Every game still on sale and how many of its top prizes are left.</td>
+</tr>
+<tr>
+<td><img src="web/src/docs/hub/desktop/statistics.webp" alt="The Statistics tab on a MacBook Pro, on sample data"><br><b>Statistics.</b> How claims line up with income, shown only when there is enough data to say anything.</td>
+<td><img src="web/src/docs/hub/desktop/reports.webp" alt="The Reports tab on a MacBook Pro, on sample data"><br><b>Reports.</b> Weekly and monthly write-ups, made by a job on the owner's computer and read inside the app.</td>
+</tr>
+</table>
+
+Eight tabs in all: Map, Open games, Statewide EV, Statistics, Model, Data, Reports and Settings.
+[See every tab](https://girardjustin1.github.io/ma-scratch-2026/storybook/?path=/docs/start-here-the-app-tab-by-tab--docs).
+
+## Design choices worth a look
+
+- **Color only on the map.** The interface is black, white and gray. A color always means data,
+  never decoration, and a status is told by an icon and a word, never by color alone.
+- **Honest by design.** Seven rules came before the first screen. Missing data is hatched,
+  never shown as zero. Neighborhood income is never passed off as the buyer's income. Charts stay
+  hidden until there is enough data to say something.
+- **The feature we chose not to ship.** A forecast of the next winning stores was built,
+  tested and dropped, because it did no better than last week's totals.
+- **Private data, public code.** The real dashboard never leaves its owner's computer. The public
+  demo is the same code on sample data, and a check blocks any build that could leak real data.
+
+## Explore the case study
+
+The [Storybook site](https://girardjustin1.github.io/ma-scratch-2026/storybook/?path=/docs/start-here-overview--docs) is the design library and the story of how
+the app was made, written for people who don't read code.
+
+| Start here | Case study | How it works |
+|---|---|---|
+| [Overview](https://girardjustin1.github.io/ma-scratch-2026/storybook/?path=/docs/start-here-overview--docs) | [The problem](https://girardjustin1.github.io/ma-scratch-2026/storybook/?path=/docs/case-study-the-problem--docs) | [System overview](https://girardjustin1.github.io/ma-scratch-2026/storybook/?path=/docs/architecture-system-overview--docs) |
+| [In 60 seconds](https://girardjustin1.github.io/ma-scratch-2026/storybook/?path=/docs/start-here-in-60-seconds--docs) | [Honesty rules](https://girardjustin1.github.io/ma-scratch-2026/storybook/?path=/docs/case-study-honesty-rules--docs) | [Privacy & the public demo](https://girardjustin1.github.io/ma-scratch-2026/storybook/?path=/docs/architecture-privacy-the-public-demo--docs) |
+| [The app, tab by tab](https://girardjustin1.github.io/ma-scratch-2026/storybook/?path=/docs/start-here-the-app-tab-by-tab--docs) | [Design decisions](https://girardjustin1.github.io/ma-scratch-2026/storybook/?path=/docs/case-study-design-decisions--docs) | [Quality & release](https://girardjustin1.github.io/ma-scratch-2026/storybook/?path=/docs/architecture-quality-release--docs) |
+| [Live demo](https://girardjustin1.github.io/ma-scratch-2026/storybook/?path=/docs/start-here-live-demo--docs) | [The forecast we did not ship](https://girardjustin1.github.io/ma-scratch-2026/storybook/?path=/docs/case-study-the-forecast-we-did-not-ship--docs) | [Foundations](https://girardjustin1.github.io/ma-scratch-2026/storybook/?path=/docs/foundations-overview--docs) · [Components](https://girardjustin1.github.io/ma-scratch-2026/storybook/?path=/docs/components-overview--docs) |
+
+**Built with:** React, TypeScript, MapLibre, Untitled UI and Tailwind, Storybook, and a Python
+and DuckDB data job.
+
+**About the data:** every claim, store, game and report in the demo and on the Storybook site is
+made up. The Lottery's terms allow personal download only, so real Lottery data stays on its
+owner's computer and is never committed. Tract shapes and income are real Census data.
+
+---
+
+# For developers
 
 ## Run it
 
