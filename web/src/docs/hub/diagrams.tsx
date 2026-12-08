@@ -16,51 +16,57 @@ function IconTile({ icon: I, dark = false, size = 'md' }: { icon: Icon; dark?: b
   );
 }
 
-function Arrow({ label, vertical = false }: { label?: ReactNode; vertical?: boolean }) {
-  return (
-    <div className={cx('flex items-center justify-center gap-2 text-center', vertical ? 'flex-col py-1' : 'flex-col md:min-w-[120px]')}>
-      {label && <span className="max-w-[140px] text-[12.5px] font-medium leading-[1.35] text-quaternary">{label}</span>}
-      <span aria-hidden className="text-[26px] leading-none text-primary">{vertical ? '↓' : <><span className="hidden md:inline">→</span><span className="md:hidden">↓</span></>}</span>
-    </div>
-  );
-}
-
 /* --------------------------------------------------------------- Journey --- */
 
 export interface Station { icon: Icon; place: string; title: string; body: ReactNode; items?: string[] }
 
+/** The label between two stops: a short rule, what travels in a pill, then a down arrow. */
+function DownLink({ label }: { label?: ReactNode }) {
+  return (
+    <div className="flex flex-col items-center py-1" aria-hidden={!label}>
+      <span className="h-5 w-px bg-[var(--color-border-primary)]" />
+      {label && (
+        <span className="rounded-full border border-secondary bg-primary px-3.5 py-1 text-[12.5px] font-medium leading-[1.35] text-tertiary">{label}</span>
+      )}
+      <span className="h-3 w-px bg-[var(--color-border-primary)]" />
+      <span className="text-[22px] leading-none text-primary">↓</span>
+    </div>
+  );
+}
+
 /**
- * Three or four stops, left to right, with what travels between them written on the arrows.
- * The middle stop can be dark, to mark where the work happens.
+ * Three or four stops, top to bottom, with what travels between them written on the links.
+ * Each stop is one wide card: icon, then what it is, then its key facts. The highlighted stop
+ * is dark, to mark where the work happens.
  */
 export function Journey({ stations, links, highlight }: { stations: Station[]; links: ReactNode[]; highlight?: number }) {
   return (
-    <figure className="my-10">
-      <div className="flex flex-col items-stretch gap-2 md:flex-row">
-        {stations.map((s, i) => {
-          const dark = i === highlight;
-          return (
-            <div key={s.title} className="contents">
-              {i > 0 && <Arrow label={links[i - 1]} />}
-              <div className={cx('flex flex-1 flex-col gap-3 rounded-3xl p-6', dark ? 'bg-[#0b0b0b] text-white' : 'border border-secondary bg-primary')}>
-                <IconTile icon={s.icon} dark={dark} size="lg" />
+    <figure className="my-10 flex flex-col items-stretch">
+      {stations.map((s, i) => {
+        const dark = i === highlight;
+        return (
+          <div key={s.title} className="contents">
+            {i > 0 && <DownLink label={links[i - 1]} />}
+            <div className={cx('grid gap-5 rounded-3xl p-6 md:grid-cols-[auto_minmax(0,1.5fr)_minmax(0,1fr)] md:gap-7 md:p-7', dark ? 'bg-[#0b0b0b] text-white' : 'border border-secondary bg-primary')}>
+              <IconTile icon={s.icon} dark={dark} size="lg" />
+              <div className="flex flex-col gap-2">
                 <span className={cx('text-[12px] font-semibold uppercase tracking-[0.12em]', dark ? 'text-[#a3a29c]' : 'text-quaternary')}>{s.place}</span>
                 <span className={cx('text-[20px] font-semibold leading-[1.2]', dark ? 'text-white' : 'text-primary')}>{s.title}</span>
                 <span className={cx('text-[15px] leading-[1.55]', dark ? 'text-[#d4d3cd]' : 'text-tertiary')}>{s.body}</span>
-                {s.items && (
-                  <ul className="m-0 mt-auto flex list-none flex-col gap-1.5 p-0 pt-2">
-                    {s.items.map((t) => (
-                      <li key={t} className={cx('flex items-start gap-2 text-[13.5px] leading-[1.45]', dark ? 'text-[#d4d3cd]' : 'text-secondary')}>
-                        <span aria-hidden className={cx('mt-[7px] size-1.5 shrink-0 rounded-full', dark ? 'bg-white' : 'bg-[#0b0b0b]')} />{t}
-                      </li>
-                    ))}
-                  </ul>
-                )}
               </div>
+              {s.items && (
+                <ul className={cx('m-0 flex list-none flex-col justify-center gap-2 p-0 md:border-l md:pl-7', dark ? 'md:border-white/15' : 'md:border-secondary')}>
+                  {s.items.map((t) => (
+                    <li key={t} className={cx('flex items-start gap-2 text-[14px] leading-[1.45]', dark ? 'text-[#d4d3cd]' : 'text-secondary')}>
+                      <span aria-hidden className={cx('mt-[7px] size-1.5 shrink-0 rounded-full', dark ? 'bg-white' : 'bg-[#0b0b0b]')} />{t}
+                    </li>
+                  ))}
+                </ul>
+              )}
             </div>
-          );
-        })}
-      </div>
+          </div>
+        );
+      })}
     </figure>
   );
 }
